@@ -77,8 +77,6 @@ any markup renderer.
 
 ## Conventions to keep
 
-From `CLAUDE.md`:
-
 - **One module per file**, named after it. The exception is a group of behaviourless DTOs
   forming one wire contract (e.g. `OpenAIWire`).
 - **One test file per module**, mirroring the source folder layout. Test doubles are modules

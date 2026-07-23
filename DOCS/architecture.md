@@ -50,7 +50,7 @@ Two more seams live in `Cherub.Tui`, satisfied by `Cherub.Cli` adapters: `IModel
 conversations — see [sessions.md](sessions.md)). The file tools sit over `IVirtualFileSystem`
 in `Cherub.Vfs` — see [vfs.md](vfs.md).
 
-The rule (from `CLAUDE.md`): **Core must never take a dependency on a vendor SDK or a UI
+The rule: **Core must never take a dependency on a vendor SDK or a UI
 library.** If something specific is needed inside the loop, it belongs behind one of these
 three interfaces. This is what makes providers and the renderer swappable, and what makes
 the loop testable with a scripted model and a recording console.

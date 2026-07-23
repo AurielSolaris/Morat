@@ -148,3 +148,7 @@ dotnet test -c Release
 ```
 
 One test file per module, mirroring the source layout.
+
+## License
+
+MIT — see [LICENSE](LICENSE).

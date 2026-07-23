@@ -118,7 +118,7 @@ a fresh file is told from a stale one.
 
 ### Why it's regeneratable — and must stay so
 
-`env.cfg` is disposable by design. The invariant (from `CLAUDE.md`): **nothing may live only
+`env.cfg` is disposable by design. The invariant: **nothing may live only
 in env.cfg.** Anything not derivable from `config.cfg` would be destroyed by a repair, so if
 you find yourself wanting to store something only in `env.cfg`, it belongs in `config.cfg`.
 

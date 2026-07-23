@@ -2,8 +2,7 @@
 
 Morat is an agentic AI tool in C#: one agent loop, many model providers, pluggable tools,
 and a terminal front end. This directory is the reference; the top-level
-[`README.md`](../README.md) is the quick start and [`CLAUDE.md`](../CLAUDE.md) is the
-contributor's working guide.
+[`README.md`](../README.md) is the quick start.
 
 > **Names.** *Morat* is the product. *Cherub* is its guardian system — the VFS and the web
 > handler that keep file and network access safe — and remains the internal name for namespaces

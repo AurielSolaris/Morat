@@ -65,7 +65,7 @@ precedence, credential resolution, and the shell.
 
 ## Conventions
 
-The three practices the project is built on, from `CLAUDE.md`:
+The three practices the project is built on:
 
 1. **One module per file.**
 2. **One test file per module.**
