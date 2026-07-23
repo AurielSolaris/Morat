@@ -5,8 +5,9 @@ and a terminal front end. This directory is the reference; the top-level
 [`README.md`](../README.md) is the quick start.
 
 > **Names.** *Morat* is the product. *Cherub* is its guardian system — the VFS and the web
-> handler that keep file and network access safe — and remains the internal name for namespaces
-> (`Cherub.*`), the `.cherub` state directory, `CHERUB_*` variables, and the `cherub` command.
+> handler that keep file and network access safe. The command and binary are `morat`; Cherub
+> remains the internal name for namespaces (`Cherub.*`), the `.cherub` state directory, and
+> `CHERUB_*` variables.
 > *angel* is the pre-release codename (v0.1–v1.0).
 
 ## Contents
@@ -16,7 +17,7 @@ and a terminal front end. This directory is the reference; the top-level
 | [architecture.md](architecture.md) | Projects, the three seams, how a turn flows through the loop |
 | [configuration.md](configuration.md) | `config.cfg`, `.cherub/env.cfg`, JSONX, precedence, `repair-env` |
 | [providers.md](providers.md) | The provider matrix and how to add one |
-| [authentication.md](authentication.md) | Anthropic's five credential methods, `cherub auth`, secrets policy |
+| [authentication.md](authentication.md) | Anthropic's five credential methods, `morat auth`, secrets policy |
 | [tools.md](tools.md) | The tool contract, `http_fetch`, the file tools, their security model |
 | [vfs.md](vfs.md) | The virtual filesystem — the privacy layer that hides host paths |
 | [sessions.md](sessions.md) | Conversation history: `/list`, `/resume`, `.cherub/conversations` |

@@ -16,7 +16,7 @@ public enum AnthropicAuthMode
     /// login (Claude Code or `ant auth login`), workload identity federation, or an ambient
     /// auth token. Only for users who have deliberately chosen to let Cherub use their CLI
     /// login. Whether a given CLI writes to the store the SDK reads is verified at run time —
-    /// `cherub auth` reports what is actually found.
+    /// `morat auth` reports what is actually found.
     /// </summary>
     Cli,
 }

@@ -41,7 +41,7 @@ the path that supports all five SDK methods:
 
 > The SDK reads the credential store under the Anthropic config directory
 > (`%APPDATA%\Anthropic` / `~/.config/anthropic`). `ant auth login` writes there; whether a
-> given Claude Code login lands in that same store isn't guaranteed, so run `cherub auth` to
+> given Claude Code login lands in that same store isn't guaranteed, so run `morat auth` to
 > confirm what Morat can actually see. If in doubt, the API-key path (`explicit`) is the
 > reliable one.
 
@@ -58,13 +58,13 @@ choice and warn about the silent traps below. It is a mirror, not the mechanism 
 is advisory and nothing gates construction on it, so a mirror/SDK disagreement can never turn
 a working login into a refusal.
 
-### `cherub auth`
+### `morat auth`
 
 Prints which method will be used and any warnings. In explicit mode it names the variable the
 key came from (never the key); in `cli` mode it runs the full SDK diagnosis:
 
 ```
-$ cherub auth
+$ morat auth
 provider: anthropic
 auth:     API key from ANTHROPIC_API_KEY (explicit mode)
 ```
@@ -105,10 +105,10 @@ The OpenAI-protocol providers use a single bearer key, resolved by
 (`OPENAI_API_KEY`, `GEMINI_API_KEY`, `MISTRAL_API_KEY`, `OPENROUTER_API_KEY`) when no key is
 passed. `ollama` and `llamacpp` need no key at all.
 
-`cherub auth` reports these too:
+`morat auth` reports these too:
 
 ```
-$ cherub auth          # provider: openrouter, key present
+$ morat auth          # provider: openrouter, key present
 provider: openrouter
 auth:     bearer token from MY_OR_KEY
 ```

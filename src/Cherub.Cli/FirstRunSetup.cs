@@ -42,7 +42,7 @@ public static class FirstRunSetup
         if (!console.IsInteractive)
         {
             console.Error("No config.cfg found, and this terminal can't prompt for setup.");
-            console.Notice($"Create {paths.UserConfig}, or run `cherub {SetupCommand.Name}` in an interactive terminal.");
+            console.Notice($"Create {paths.UserConfig}, or run `morat {SetupCommand.Name}` in an interactive terminal.");
             return false;
         }
 
@@ -76,8 +76,8 @@ public static class FirstRunSetup
         ConfigWriter.Write(paths, config);
 
         console.Notice($"\nWrote {paths.UserConfig}.");
-        console.Notice($"Run `cherub {AuthCommand.Name}` to check your credential before the first prompt.");
-        console.Notice($"Change any of this later by editing that file or re-running `cherub {SetupCommand.Name}`.\n");
+        console.Notice($"Run `morat {AuthCommand.Name}` to check your credential before the first prompt.");
+        console.Notice($"Change any of this later by editing that file or re-running `morat {SetupCommand.Name}`.\n");
         return true;
     }
 
@@ -119,11 +119,11 @@ public static class FirstRunSetup
             if (!hasAntLogin())
             {
                 console.Error("No Claude Code / `ant` CLI login or credential was found on this machine yet.");
-                console.Notice("Sign in with one of those first (then check with `cherub auth`), or re-run setup and pick [1] to use an API key.");
+                console.Notice("Sign in with one of those first (then check with `morat auth`), or re-run setup and pick [1] to use an API key.");
             }
             else
             {
-                console.Notice("Morat will use whatever `ant auth login` set up. Check it with `cherub auth`.");
+                console.Notice("Morat will use whatever `ant auth login` set up. Check it with `morat auth`.");
             }
 
             return config with { AnthropicAuth = "cli" };

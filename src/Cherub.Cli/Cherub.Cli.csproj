@@ -2,7 +2,8 @@
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
-    <AssemblyName>cherub</AssemblyName>
+    <!-- The shipped binary is the product name (morat.exe / `morat`); namespaces keep the Cherub codename. -->
+    <AssemblyName>morat</AssemblyName>
     <RootNamespace>Cherub.Cli</RootNamespace>
   </PropertyGroup>
 

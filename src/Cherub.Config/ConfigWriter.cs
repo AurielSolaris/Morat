@@ -14,7 +14,7 @@ public static class ConfigWriter
 {
     private const string Header =
         "// Cherub configuration - JSONX (JSONC + JSONL).\n"
-        + "// Written by `cherub setup`. Safe to hand-edit; comments and trailing commas are fine.\n"
+        + "// Written by `morat setup`. Safe to hand-edit; comments and trailing commas are fine.\n"
         + "// No API key is stored here - only the name of the variable that holds it.\n";
 
     public static string ToConfigText(CherubConfig config)

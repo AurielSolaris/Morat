@@ -14,7 +14,7 @@ public sealed record EnvConfig(IReadOnlyDictionary<string, string> Values, strin
     private const string Banner = """
         # GENERATED FILE - do not edit by hand.
         # Every value here is derived from config.cfg. Delete this file or run
-        #   cherub repair-env
+        #   morat repair-env
         # to rebuild it. Nothing is lost by doing so; config.cfg is the source of truth.
         """;
 

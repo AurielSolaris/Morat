@@ -3,7 +3,7 @@ using Cherub.Tui;
 
 namespace Cherub.Cli;
 
-/// <summary>`cherub setup` — (re-)run the first-run interview on demand.</summary>
+/// <summary>`morat setup` — (re-)run the first-run interview on demand.</summary>
 public static class SetupCommand
 {
     public const string Name = "setup";

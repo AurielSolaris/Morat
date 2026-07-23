@@ -4,11 +4,23 @@ An agentic AI tool in C#. One agent loop, many model providers, pluggable tools.
 
 > **Names.** *Morat* is the product (from the Hebrew *morah*, “teacher”). *Cherub* is its
 > guardian system — the virtual filesystem and the web handler that keep file and network access
-> safe. Pre-release builds (v0.1–v1.0) carry the angelic codename *angel*. Internal identifiers
-> (namespaces, the `.cherub` directory, `CHERUB_*` variables, the `cherub` command) still use the
-> Cherub name.
+> safe. Pre-release builds (v0.1–v1.0) carry the angelic codename *angel*. The command and binary
+> are `morat`; internal identifiers (namespaces, the `.cherub` directory, `CHERUB_*` variables)
+> keep the Cherub name.
 
-## Running
+## Install (Windows)
+
+From a checkout, in PowerShell:
+
+```powershell
+.\build.ps1      # test + publish to .\artifacts\publish
+.\install.ps1    # elevates, ensures the .NET runtime, copies to C:\Program Files\Morat, adds it to PATH
+```
+
+Open a new terminal and run `morat setup`. `.\uninstall.ps1` removes it. For a build that needs
+no .NET runtime installed, use `.\build.ps1 -SelfContained` then `.\install.ps1 -SkipRuntime`.
+
+## Running from source
 
 ```sh
 dotnet run --project src/Cherub.Cli -c Release
@@ -16,7 +28,7 @@ dotnet run --project src/Cherub.Cli -c Release
 
 The first run has no `config.cfg`, so Cherub asks how you want to run — provider, model, and
 how to authenticate — and writes your answers. **No API key is entered here**; you give the
-name of the environment variable that holds it. Re-run it any time with `cherub setup`.
+name of the environment variable that holds it. Re-run it any time with `morat setup`.
 
 Or write `config.cfg` yourself (copy [`config.cfg.example`](config.cfg.example)):
 
@@ -50,7 +62,7 @@ federation, or an ambient token, opt in with `"anthropicAuth": "cli"` in `config
 what will actually be used with:
 
 ```sh
-cherub auth
+morat auth
 ```
 
 ## Configuration files
@@ -58,7 +70,7 @@ cherub auth
 | File               | Audience         | Edited by | Format                        |
 | ------------------ | ---------------- | --------- | ----------------------------- |
 | `config.cfg`       | you              | you       | JSONX — JSONC + JSONL         |
-| `.cherub/env.cfg`  | cherub and the agent | generated | flat `KEY=VALUE`          |
+| `.cherub/env.cfg`  | morat and the agent | generated | flat `KEY=VALUE`          |
 
 JSONX means comments and trailing commas are fine, and you can append further objects one
 per line — later objects override earlier ones key by key, so a local tweak is one appended
@@ -74,16 +86,16 @@ it, so it is always safe to delete. Cherub regenerates it at startup when it is 
 corrupt, or out of date; to do it yourself:
 
 ```sh
-cherub repair-env
+morat repair-env
 ```
 
 ## Commands
 
-| Command             | Does                                                         |
-| ------------------- | ----------------------------------------------------------- |
-| `cherub`            | Start the interactive session.                              |
-| `cherub auth`       | Report which credential will be used, and flag common traps.|
-| `cherub repair-env` | Rebuild `.cherub/env.cfg` from `config.cfg`.                |
+| Command            | Does                                                         |
+| ------------------ | ----------------------------------------------------------- |
+| `morat`            | Start the interactive session.                              |
+| `morat auth`       | Report which credential will be used, and flag common traps.|
+| `morat repair-env` | Rebuild `.cherub/env.cfg` from `config.cfg`.                |
 
 ## Layout
 
@@ -134,7 +146,7 @@ Full reference is in [`DOCS/`](DOCS/README.md):
 | Projects, seams, the agent loop | [architecture](DOCS/architecture.md) |
 | `config.cfg`, `env.cfg`, JSONX | [configuration](DOCS/configuration.md) |
 | The provider matrix | [providers](DOCS/providers.md) |
-| Anthropic sign-in and `cherub auth` | [authentication](DOCS/authentication.md) |
+| Anthropic sign-in and `morat auth` | [authentication](DOCS/authentication.md) |
 | The tool contract and `http_fetch` | [tools](DOCS/tools.md) |
 | The terminal UI seam | [tui](DOCS/tui.md) |
 | Adding a tool / provider / UI | [extending](DOCS/extending.md) |

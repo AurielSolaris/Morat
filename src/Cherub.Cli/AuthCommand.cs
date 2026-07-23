@@ -4,7 +4,7 @@ using Cherub.Tui;
 
 namespace Cherub.Cli;
 
-/// <summary>`cherub auth` — reports which credential will be used, and why.</summary>
+/// <summary>`morat auth` — reports which credential will be used, and why.</summary>
 public static class AuthCommand
 {
     public const string Name = "auth";

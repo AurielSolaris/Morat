@@ -3,7 +3,7 @@ using Cherub.Tui;
 
 namespace Cherub.Cli;
 
-/// <summary>`cherub repair-env` — rebuilds .cherub/env.cfg from config.cfg.</summary>
+/// <summary>`morat repair-env` — rebuilds .cherub/env.cfg from config.cfg.</summary>
 public static class RepairEnvCommand
 {
     public const string Name = "repair-env";
@@ -22,7 +22,7 @@ public static class RepairEnvCommand
         catch (Exception ex)
         {
             console.Error($"could not rebuild env.cfg: {ex.Message}");
-            console.Notice($"fix {paths.UserConfig} and run `cherub {Name}` again");
+            console.Notice($"fix {paths.UserConfig} and run `morat {Name}` again");
             return 1;
         }
     }

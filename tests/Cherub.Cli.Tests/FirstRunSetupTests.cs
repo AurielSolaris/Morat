@@ -43,8 +43,8 @@ public class FirstRunSetupTests : IDisposable
         Assert.Equal("explicit", config.AnthropicAuth);
         Assert.Equal("ANTHROPIC_API_KEY", config.ApiKeyEnv);
 
-        // The closing message points the user at `cherub auth` before the first prompt.
-        Assert.Contains(console.Notices, n => n.Contains("cherub auth"));
+        // The closing message points the user at `morat auth` before the first prompt.
+        Assert.Contains(console.Notices, n => n.Contains("morat auth"));
     }
 
     [Fact]

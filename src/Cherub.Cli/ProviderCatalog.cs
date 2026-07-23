@@ -121,7 +121,7 @@ public static class ProviderCatalog
                 "\"anthropicAuth\" is \"cli\", but no Claude Code / `ant` CLI login, federation, "
                 + "or ambient credential was found. Sign in with one of those, or switch to an API "
                 + $"key: set \"anthropicAuth\": \"explicit\" and {AnthropicKeyVariable}. Run "
-                + "`cherub auth` to see what Cherub can find.");
+                + "`morat auth` to see what Morat can find.");
         }
 
         return new AnthropicAgentModel(new AnthropicClientSettings

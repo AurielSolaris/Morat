@@ -4,10 +4,10 @@
 
 | Command | Does |
 | --- | --- |
-| `cherub` | Start the interactive session. On first use (no `config.cfg`) runs the setup interview first. |
-| `cherub setup` | (Re-)run the setup interview and write `config.cfg`. |
-| `cherub auth` | Report which credential will be used, and flag common traps. Exit 0 when a credential is found with no warnings, non-zero otherwise. |
-| `cherub repair-env` | Rebuild `.cherub/env.cfg` from `config.cfg`. Reports the state it recovered from. |
+| `morat` | Start the interactive session. On first use (no `config.cfg`) runs the setup interview first. |
+| `morat setup` | (Re-)run the setup interview and write `config.cfg`. |
+| `morat auth` | Report which credential will be used, and flag common traps. Exit 0 when a credential is found with no warnings, non-zero otherwise. |
+| `morat repair-env` | Rebuild `.cherub/env.cfg` from `config.cfg`. Reports the state it recovered from. |
 
 Startup also self-heals: if `.cherub/env.cfg` is missing, corrupt, or stale, it is regenerated
 before the session starts and a notice is printed. If no Anthropic key is configured (in the

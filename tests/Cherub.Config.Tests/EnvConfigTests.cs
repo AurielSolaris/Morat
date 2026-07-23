@@ -14,7 +14,7 @@ public class EnvConfigTests
         var text = Sample().Serialize();
 
         Assert.Contains("GENERATED FILE", text);
-        Assert.Contains("cherub repair-env", text);
+        Assert.Contains("morat repair-env", text);
         Assert.Contains("config.cfg", text);
     }
 

@@ -3,12 +3,12 @@
 ## First run
 
 Morat does not pick up ambient credentials on its own, so the first use is a deliberate,
-user-driven step. When there is no `config.cfg`, running `cherub` (in an interactive
+user-driven step. When there is no `config.cfg`, running `morat` (in an interactive
 terminal) starts a short interview — provider, model, and how to authenticate — and writes
 your answers to `config.cfg`. **No API key is entered or stored**: you give the *name* of the
 environment variable that holds it.
 
-Re-run the interview any time with `cherub setup`. In a non-interactive context (piped input,
+Re-run the interview any time with `morat setup`. In a non-interactive context (piped input,
 CI) there is nothing to prompt, so it instead tells you to create `config.cfg` or copy
 [`config.cfg.example`](../config.cfg.example).
 
@@ -132,7 +132,7 @@ you find yourself wanting to store something only in `env.cfg`, it belongs in `c
 | `Stale` | Parses, but was built from a different `config.cfg`. | Regenerated. |
 
 Startup calls `EnvRepair.LoadOrRepair`, which regenerates on anything but `Healthy` and
-prints which state it recovered from. `cherub repair-env` forces a rebuild on demand.
+prints which state it recovered from. `morat repair-env` forces a rebuild on demand.
 
 The write goes through a temp file and an atomic move, so an interrupted write cannot leave
 the half-file that corruption recovery exists to fix.
@@ -151,7 +151,7 @@ as absent.
 
 ```sh
 # config.cfg says provider=anthropic; run once against a local model without editing it
-CHERUB_PROVIDER=ollama CHERUB_MODEL=llama3.1 cherub
+CHERUB_PROVIDER=ollama CHERUB_MODEL=llama3.1 morat
 ```
 
 ## Secrets

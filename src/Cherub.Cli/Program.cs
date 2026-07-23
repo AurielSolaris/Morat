@@ -71,9 +71,9 @@ try
 }
 catch (Exception ex)
 {
-    console.Error($"cherub: {ex.Message}");
+    console.Error($"morat: {ex.Message}");
     console.Notice(
-        $"Re-run `cherub {SetupCommand.Name}` to reconfigure, `cherub {AuthCommand.Name}` to check "
-        + $"credentials, or `cherub {RepairEnvCommand.Name}` if the generated config looks wrong.");
+        $"Re-run `morat {SetupCommand.Name}` to reconfigure, `morat {AuthCommand.Name}` to check "
+        + $"credentials, or `morat {RepairEnvCommand.Name}` if the generated config looks wrong.");
     return 1;
 }
