@@ -1,0 +1,22 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.suo
+TestResults/
+artifacts/
+.env
+
+# Generated from config.cfg; rebuild with `cherub repair-env`.
+.cherub/
+
+# User's own configuration (created by `cherub setup`). Ship config.cfg.example instead.
+config.cfg
+
+# Personal, machine-local Claude Code settings (permissions etc.).
+.claude/settings.local.json
+
+# Scratch: CHERUB_DEBUG stderr dumps and one-off API probes.
+debug.txt
+gemini-probe*.json

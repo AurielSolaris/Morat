@@ -1,0 +1,41 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!--
+    The .NET toolchain has no -O2: RyuJIT does not expose GCC/Clang-style optimization
+    levels. The equivalent "fast but reliable middle ground" is the Release profile below
+    - full JIT optimization, tiered compilation with dynamic PGO so hot paths get
+    re-jitted with real profile data, and no aggressive trimming (which trades
+    reliability for size). See Cherub.Cli.csproj for the ReadyToRun publish settings.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <Optimize>true</Optimize>
+    <DebugType>portable</DebugType>
+    <TieredCompilation>true</TieredCompilation>
+    <TieredPGO>true</TieredPGO>
+    <ConcurrentGarbageCollection>true</ConcurrentGarbageCollection>
+  </PropertyGroup>
+
+  <!--
+    Debug stays debuggable and loud: no optimization (so the debugger's view matches the
+    source), full symbols, and DEBUG/TRACE defined so diagnostics compile in. Failures
+    here should be verbose; Release is where we trade that for speed.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Debug'">
+    <Optimize>false</Optimize>
+    <DebugType>portable</DebugType>
+    <DebugSymbols>true</DebugSymbols>
+    <DefineConstants>$(DefineConstants);DEBUG;TRACE</DefineConstants>
+    <TieredCompilationQuickStartupJit>true</TieredCompilationQuickStartupJit>
+  </PropertyGroup>
+
+</Project>

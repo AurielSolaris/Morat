@@ -1,0 +1,12 @@
+# Normalise line endings: store LF in the repo, check out native on each platform.
+* text=auto
+
+# Keep these LF regardless of platform.
+*.cs        text eol=lf
+*.csproj    text eol=lf
+*.slnx      text eol=lf
+*.props     text eol=lf
+*.md        text eol=lf
+*.json      text eol=lf
+*.cfg       text eol=lf
+*.sh        text eol=lf

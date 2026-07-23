@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Cherub.Anthropic/Cherub.Anthropic.csproj" />
+    <Project Path="src/Cherub.Cli/Cherub.Cli.csproj" />
+    <Project Path="src/Cherub.Config/Cherub.Config.csproj" />
+    <Project Path="src/Cherub.Core/Cherub.Core.csproj" />
+    <Project Path="src/Cherub.OpenAI/Cherub.OpenAI.csproj" />
+    <Project Path="src/Cherub.Tools/Cherub.Tools.csproj" />
+    <Project Path="src/Cherub.Tui/Cherub.Tui.csproj" />
+    <Project Path="src/Cherub.Vfs/Cherub.Vfs.csproj" />
+    <Project Path="src/Cherub.Sessions/Cherub.Sessions.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Cherub.Anthropic.Tests/Cherub.Anthropic.Tests.csproj" />
+    <Project Path="tests/Cherub.Cli.Tests/Cherub.Cli.Tests.csproj" />
+    <Project Path="tests/Cherub.Config.Tests/Cherub.Config.Tests.csproj" />
+    <Project Path="tests/Cherub.Core.Tests/Cherub.Core.Tests.csproj" />
+    <Project Path="tests/Cherub.OpenAI.Tests/Cherub.OpenAI.Tests.csproj" />
+    <Project Path="tests/Cherub.Tools.Tests/Cherub.Tools.Tests.csproj" />
+    <Project Path="tests/Cherub.Tui.Tests/Cherub.Tui.Tests.csproj" />
+    <Project Path="tests/Cherub.Vfs.Tests/Cherub.Vfs.Tests.csproj" />
+    <Project Path="tests/Cherub.Sessions.Tests/Cherub.Sessions.Tests.csproj" />
+  </Folder>
+</Solution>

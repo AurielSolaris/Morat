@@ -1,0 +1,62 @@
+// Example Cherub configuration — copy to config.cfg, or just run `cherub setup`.
+//
+// JSONX (JSONC + JSONL): comments and trailing commas are allowed, and you may append
+// further objects one per line to override earlier ones key by key.
+//
+// This file is the source of truth. .cherub/env.cfg is generated from it and can be
+// deleted at any time — rebuild it with `cherub repair-env`.
+//
+// NO API KEY GOES IN THIS FILE. You give the NAME of the environment variable that holds
+// your key (apiKeyEnv); the value is read from the environment at run time, never stored.
+
+{
+  // anthropic | openai | gemini | mistral | openrouter | ollama | llamacpp | custom
+  "provider": "anthropic",
+
+  // Required for every provider except anthropic (which defaults to its latest Opus).
+  // "model": "claude-opus-4-8",
+
+  // Endpoint for ollama, llamacpp, and custom.
+  // "baseUrl": "http://localhost:11434/v1",
+
+  // The NAME of the environment variable holding the API key — never the key itself.
+  "apiKeyEnv": "ANTHROPIC_API_KEY",
+
+  // Anthropic only. "explicit" (default): use only the key from apiKeyEnv / ANTHROPIC_API_KEY
+  // / CHERUB_API_KEY. "cli": opt in to a Claude Code or `ant` CLI login (or federation).
+  // Cherub never uses your CLI login unless you set this to "cli"; run `cherub auth` to see
+  // what it can actually find.
+  "anthropicAuth": "explicit",
+
+  "effort": "high",        // low | medium | high | xhigh | max
+  "maxTokens": 16000,
+  "maxIterations": 12,
+  "thinking": true,
+
+  // Sampling — applies to the OpenAI-protocol providers (openai, gemini, mistral, openrouter,
+  // ollama, llamacpp, custom). Anthropic ignores these.
+  "temperature": 0.7,      // 0.7 default (vs the provider's 1.0); lower = more faithful/deterministic
+  // "topP": 1.0,          // nucleus sampling; sent only when set
+  // "seed": 42,           // fixed seed for reproducible runs
+
+  // Optional OpenRouter attribution, sent as the HTTP-Referer header.
+  // "appUrl": "https://github.com/AurielSolaris/Morat",
+
+  // Force an output shape: "json_object", "text", or a full response_format object.
+  // "responseFormat": "json_object",
+
+  // Thinking-model controls (OpenRouter `reasoning` map).
+  // "reasoning": { "effort": "medium", "maxTokens": 2048, "exclude": false },
+
+  "http": {
+    "maxResponseBytes": 2097152,
+    "timeoutSeconds": 30,
+
+    // Leave false. When true, the agent may reach loopback and RFC1918 addresses,
+    // including cloud metadata endpoints.
+    "allowPrivateNetwork": false,
+
+    // Empty means any public host. Populate to restrict the agent to a known set.
+    "allowedHosts": [],
+  },
+}

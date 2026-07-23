@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>cherub</AssemblyName>
+    <RootNamespace>Cherub.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <!--
+    ReadyToRun AOT-precompiles the IL so startup does not pay JIT cost on every run;
+    tiered PGO still re-jits hot paths at runtime. Trimming is deliberately off: the
+    providers reflect over JSON contracts and trimming has bitten that pattern before.
+  -->
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <PublishReadyToRun>true</PublishReadyToRun>
+    <PublishTrimmed>false</PublishTrimmed>
+    <SelfContained>false</SelfContained>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Cherub.Core\Cherub.Core.csproj" />
+    <ProjectReference Include="..\Cherub.Anthropic\Cherub.Anthropic.csproj" />
+    <ProjectReference Include="..\Cherub.Tools\Cherub.Tools.csproj" />
+    <ProjectReference Include="..\Cherub.OpenAI\Cherub.OpenAI.csproj" />
+    <ProjectReference Include="..\Cherub.Tui\Cherub.Tui.csproj" />
+    <ProjectReference Include="..\Cherub.Config\Cherub.Config.csproj" />
+    <ProjectReference Include="..\Cherub.Vfs\Cherub.Vfs.csproj" />
+    <ProjectReference Include="..\Cherub.Sessions\Cherub.Sessions.csproj" />
+  </ItemGroup>
+
+</Project>
