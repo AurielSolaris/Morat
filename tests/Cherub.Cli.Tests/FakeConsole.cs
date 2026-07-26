@@ -32,11 +32,16 @@ internal sealed class FakeConsole : IAgentConsole
         return Next();
     }
 
+    /// <summary>Nothing in the CLI flows asks for consent; a null answer keeps the default safe.</summary>
+    public int? Choose(string title, string body, IReadOnlyList<string> choices, TimeSpan timeout) => null;
+
     public Task<T> WhileWorkingAsync<T>(string label, Func<Task<T>> work) => work();
 
     public void Assistant(string text) { }
 
     public void ToolActivity(IReadOnlyList<ToolActivityEntry> entries) { }
+
+    public void Diff(string unifiedDiff) { }
 
     public void Notice(string message) => Notices.Add(message);
 

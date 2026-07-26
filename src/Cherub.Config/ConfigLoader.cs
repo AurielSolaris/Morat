@@ -18,6 +18,8 @@ public static class ConfigLoader
 
         var http = root["http"] as JsonObject ?? [];
         var reasoning = root["reasoning"] as JsonObject ?? [];
+        var shomer = root["shomer"] as JsonObject ?? [];
+        var workspace = root["workspace"] as JsonObject ?? [];
 
         return new CherubConfig
         {
@@ -47,6 +49,17 @@ public static class ConfigLoader
                 TimeoutSeconds = Int(http, "timeoutSeconds"),
                 AllowPrivateNetwork = Bool(http, "allowPrivateNetwork"),
                 AllowedHosts = Strings(http, "allowedHosts"),
+            },
+            Shomer = new ShomerToolConfig
+            {
+                ConsentTimeoutSeconds = Int(shomer, "consentTimeoutSeconds"),
+                AlwaysAllow = Strings(shomer, "alwaysAllow"),
+                Shell = Bool(shomer, "shell"),
+                ShellTimeoutSeconds = Int(shomer, "shellTimeoutSeconds"),
+            },
+            Workspace = new WorkspaceConfig
+            {
+                Staged = Bool(workspace, "staged"),
             },
         };
     }

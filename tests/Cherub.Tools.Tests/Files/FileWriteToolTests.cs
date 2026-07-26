@@ -1,4 +1,5 @@
 using Cherub.Core.Conversation;
+using Cherub.Shomer;
 using Cherub.Tools.Files;
 
 namespace Cherub.Tools.Tests.Files;
@@ -39,5 +40,36 @@ public class FileWriteToolTests
 
         Assert.True(outcome.IsError);
         Assert.Contains("content", outcome.Content);
+    }
+
+    [Fact]
+    public void Describes_itself_to_the_watchman_as_a_mutating_call()
+    {
+        var tool = new FileWriteTool(new FakeVirtualFileSystem());
+
+        var request = tool.Describe(Call("""{ "path": "/work/out.txt", "content": "body" }"""));
+
+        Assert.NotNull(request);
+        Assert.Equal(ToolRisk.Mutating, request.Risk);
+        Assert.Equal("/work/out.txt", request.Target);
+    }
+
+    [Fact]
+    public void Shows_the_operator_what_is_about_to_land()
+    {
+        var tool = new FileWriteTool(new FakeVirtualFileSystem());
+
+        var request = tool.Describe(Call("""{ "path": "/work/out.txt", "content": "body" }"""));
+
+        Assert.Contains("+ body", request!.Preview);
+        Assert.Contains("replacing the whole file", request.Preview);
+    }
+
+    [Fact]
+    public void Asks_for_no_consent_when_the_arguments_are_unusable()
+    {
+        var tool = new FileWriteTool(new FakeVirtualFileSystem());
+
+        Assert.Null(tool.Describe(Call("""{ "path": "/work/out.txt" }""")));
     }
 }

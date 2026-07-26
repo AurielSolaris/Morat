@@ -1,12 +1,18 @@
 using Cherub.Core.Abstractions;
 using Cherub.Core.Conversation;
 using Cherub.Core.Tools;
+using Cherub.Shomer;
+using Cherub.Tools.Masoret;
 using Cherub.Vfs;
 
 namespace Cherub.Tools.Files;
 
-/// <summary>Exposes <see cref="IVirtualFileSystem"/> writes to the model as <c>fs_write</c>.</summary>
-public sealed class FileWriteTool : ITool
+/// <summary>
+/// Exposes <see cref="IVirtualFileSystem"/> writes to the model as <c>fs_write</c>. A whole-file
+/// overwrite is the bluntest thing the agent can do to a file, so it describes itself to the
+/// watchman and shows the operator what is about to land.
+/// </summary>
+public sealed class FileWriteTool : ITool, IWarded
 {
     public const string ToolName = "fs_write";
 
@@ -29,6 +35,18 @@ public sealed class FileWriteTool : ITool
         Properties,
         "path",
         "content");
+
+    public ShomerRequest? Describe(ToolInvocation invocation)
+    {
+        var path = invocation.GetString("path");
+        var content = invocation.GetString("content");
+
+        // Malformed arguments are not a consent question. Waving them through gets the operator
+        // a better error from the tool below than the watchman could have written.
+        return string.IsNullOrWhiteSpace(path) || content is null
+            ? null
+            : new ShomerRequest(ToolName, ToolRisk.Mutating, path, MasoretPreview.OfWrite(content));
+    }
 
     public async Task<ToolOutcome> InvokeAsync(
         ToolInvocation invocation,

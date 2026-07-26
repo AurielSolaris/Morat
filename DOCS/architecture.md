@@ -7,17 +7,20 @@ src/
   Cherub.Core        Agent loop, transcript, tool contracts, prompts. No dependencies.
   Cherub.Anthropic   IAgentModel over the native Claude Messages API + credential resolution.
   Cherub.OpenAI      IAgentModel over the OpenAI chat-completions protocol.
-  Cherub.Tools       Built-in tools (http_fetch, fs_read/fs_write/fs_list).
+  Cherub.Shomer      The watchman — consent before anything changes. Depends on Core alone.
+  Cherub.Tools       Built-in tools (http_fetch, the fs_* family, shell_run) + Masoret, Ma'aseh.
   Cherub.Vfs         Virtual filesystem — privacy layer that hides host paths from the agent.
+                     Also Demut (the working copy), Kiyum (applying it), Havdalah (diffs),
+                     Meraglim (search), Zikaron (change journal), Seter (path redaction).
   Cherub.Sessions    Conversation history stored under .cherub/conversations.
   Cherub.Config      config.cfg parsing, env.cfg generation, settings resolution.
   Cherub.Tui         IAgentConsole and the Spectre.Console renderer behind it.
   Cherub.Cli         Composition root and command dispatch.
 ```
 
-Together, `Cherub.Vfs` and the web handler in `Cherub.Tools` form **Cherub**, the guardian
-system the product (**Morat**) is named around — the layer that hides host paths and refuses
-unsafe file and network access.
+Together, `Cherub.Vfs`, `Cherub.Shomer`, and the web handler in `Cherub.Tools` form **Cherub**,
+the guardian system the product (**Morat**) is named around — the layer that hides host paths,
+refuses unsafe file and network access, and asks before anything on the machine changes.
 
 The dependency direction is strict and one-way. `Cherub.Core` references nothing. Each
 provider, the tools, the config, and the TUI reference only `Cherub.Core`. `Cherub.Cli`
@@ -47,8 +50,16 @@ implementation.
 
 Two more seams live in `Cherub.Tui`, satisfied by `Cherub.Cli` adapters: `IModelStore`
 (persist the `/model` choice to `config.cfg`) and `IConversationStore` (save and reload
-conversations — see [sessions.md](sessions.md)). The file tools sit over `IVirtualFileSystem`
-in `Cherub.Vfs` — see [vfs.md](vfs.md).
+conversations — see [sessions.md](sessions.md)), plus `IChangeLedger` (what the agent has
+changed, and how to undo it) and `IWorkspaceDraft` (what it has changed in the working copy, and
+whether that becomes real — see [demut.md](demut.md)). The file tools sit over
+`IVirtualFileSystem` in `Cherub.Vfs`, which is layered rather than singular — see
+[vfs.md](vfs.md).
+
+A fourth seam guards the machine: `IShomer` asks for consent and `IWarded` is how a tool
+describes the consent one call needs. `WardedTool` composes the two around any mutating tool,
+and `Kelim` in `Cherub.Cli` is the single place that decides which tools get wrapped — see
+[shomer.md](shomer.md).
 
 The rule: **Core must never take a dependency on a vendor SDK or a UI
 library.** If something specific is needed inside the loop, it belongs behind one of these

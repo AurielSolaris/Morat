@@ -17,8 +17,8 @@ public static class Branding
     /// <summary>Pre-release codename for the v0.1–v1.0 line.</summary>
     public const string ReleaseCodename = "angel";
 
-    public const string Version = "0.1.0";
+    public const string Version = "0.2.0";
 
-    /// <summary>e.g. <c>Morat 0.1.0 “angel”</c>, for banners and about-text.</summary>
+    /// <summary>e.g. <c>Morat 0.2.0 “angel”</c>, for banners and about-text.</summary>
     public static string VersionLine => $"{Product} {Version} “{ReleaseCodename}”";
 }

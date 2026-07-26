@@ -27,6 +27,7 @@
     <ProjectReference Include="..\Cherub.Config\Cherub.Config.csproj" />
     <ProjectReference Include="..\Cherub.Vfs\Cherub.Vfs.csproj" />
     <ProjectReference Include="..\Cherub.Sessions\Cherub.Sessions.csproj" />
+    <ProjectReference Include="..\Cherub.Shomer\Cherub.Shomer.csproj" />
   </ItemGroup>
 
 </Project>

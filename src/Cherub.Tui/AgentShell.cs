@@ -12,6 +12,8 @@ public sealed class AgentShell
     private readonly string _provider;
     private readonly IModelStore? _modelStore;
     private readonly IConversationStore? _conversations;
+    private readonly IChangeLedger? _changes;
+    private readonly IWorkspaceDraft? _draft;
     private readonly List<AgentMessage> _transcript = [];
 
     private TokenUsage _sessionUsage = TokenUsage.Zero;
@@ -23,13 +25,17 @@ public sealed class AgentShell
         IAgentConsole console,
         string provider,
         IModelStore? modelStore = null,
-        IConversationStore? conversations = null)
+        IConversationStore? conversations = null,
+        IChangeLedger? changes = null,
+        IWorkspaceDraft? draft = null)
     {
         _agent = agent ?? throw new ArgumentNullException(nameof(agent));
         _console = console ?? throw new ArgumentNullException(nameof(console));
         _provider = provider;
         _modelStore = modelStore;
         _conversations = conversations;
+        _changes = changes;
+        _draft = draft;
     }
 
     public async Task RunAsync(CancellationToken cancellationToken = default)
@@ -80,10 +86,25 @@ public sealed class AgentShell
                 await ModelListing.ShowAsync(_console, _agent, _provider, argument, cancellationToken);
                 break;
             case "/list":
-                ListConversations();
+                ShellConversationCommands.List(_console, _conversations, _conversationId);
                 break;
             case "/resume":
                 ResumeConversation(argument);
+                break;
+            case "/changes":
+                ShellChangeCommands.List(_console, _changes);
+                break;
+            case "/undo":
+                await ShellChangeCommands.UndoAsync(_console, _changes, argument, cancellationToken);
+                break;
+            case "/diff":
+                ShellDraftCommands.Diff(_console, _draft, argument);
+                break;
+            case "/accept":
+                await ShellDraftCommands.AcceptAsync(_console, _draft, argument, cancellationToken);
+                break;
+            case "/reject":
+                ShellDraftCommands.Reject(_console, _draft, argument);
                 break;
             case "/usage":
                 ShellInfoCommands.Usage(_console, _turns, _sessionUsage);
@@ -97,50 +118,11 @@ public sealed class AgentShell
         }
     }
 
-    private void ListConversations()
-    {
-        if (_conversations is null)
-        {
-            _console.Notice("conversation history isn't enabled.");
-            return;
-        }
-
-        var summaries = _conversations.List();
-        if (summaries.Count == 0)
-        {
-            _console.Notice("no saved conversations yet.");
-            return;
-        }
-
-        foreach (var summary in summaries)
-        {
-            var here = summary.Id == _conversationId ? " (current)" : string.Empty;
-            _console.Notice(
-                $"{summary.Id}{here}  {summary.Updated.LocalDateTime:yyyy-MM-dd HH:mm}  "
-                + $"[{summary.MessageCount} msg] {summary.Title}");
-        }
-
-        _console.Notice("Resume one with `/resume <id>` (a unique prefix works too).");
-    }
-
     private void ResumeConversation(string? argument)
     {
-        if (_conversations is null)
-        {
-            _console.Notice("conversation history isn't enabled.");
-            return;
-        }
-
-        if (string.IsNullOrWhiteSpace(argument))
-        {
-            _console.Error("usage: /resume <id>. Run /list to see saved conversations.");
-            return;
-        }
-
-        var resumed = _conversations.Resume(argument.Trim());
+        var resumed = ShellConversationCommands.Resume(_console, _conversations, argument);
         if (resumed is null)
         {
-            _console.Error($"no conversation matches '{argument.Trim()}'. Run /list to see the ids.");
             return;
         }
 
@@ -185,6 +167,8 @@ public sealed class AgentShell
             {
                 _console.Notice($"stopped at the {result.Iterations} iteration limit");
             }
+
+            ShellDraftCommands.Announce(_console, _draft);
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {

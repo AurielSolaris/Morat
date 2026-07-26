@@ -76,6 +76,26 @@ public sealed class HostVirtualFileSystem : IVirtualFileSystem
         }
     }
 
+    public Task DeleteAsync(string virtualPath, CancellationToken cancellationToken = default)
+    {
+        var (_, host) = Resolve(virtualPath);
+
+        if (Directory.Exists(host))
+        {
+            throw new VfsException($"'{virtualPath}' is a directory; only files can be deleted.");
+        }
+
+        try
+        {
+            File.Delete(host);
+            return Task.CompletedTask;
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            throw Translate(virtualPath, ex);
+        }
+    }
+
     public Task<IReadOnlyList<VfsEntry>> ListAsync(
         string virtualPath,
         CancellationToken cancellationToken = default)

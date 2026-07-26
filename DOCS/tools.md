@@ -90,18 +90,30 @@ instead.
 These map from `config.cfg`'s `http` section through `RuntimeConfiguration.Http` to
 `HttpFetchOptions`. See [configuration.md](configuration.md).
 
-## fs_read, fs_write, fs_list — the virtual filesystem
+## The file and search tools — the virtual filesystem
 
 The file tools never hand the model a real path. They go through a **virtual filesystem**
 (`Cherub.Vfs`) whose whole purpose is privacy: the agent addresses files by virtual path only,
 and the host location on disk stays on this side of the seam. See [vfs.md](vfs.md) for the
 design; the tool surface is:
 
-| Tool | Required | Does |
-| --- | --- | --- |
-| `fs_list` | — | List a virtual directory. `/` lists the mounts themselves. Defaults to `/`. |
-| `fs_read` | `path` | Return a text file's contents. |
-| `fs_write` | `path`, `content` | Write a text file, creating parent directories. |
+| Tool | Required | Does | Reaches disk |
+| --- | --- | --- | --- |
+| `fs_list` | — | List a virtual directory. `/` lists the mounts themselves. Defaults to `/`. | — |
+| `fs_glob` | `pattern` | Find files by name. See [search.md](search.md). | — |
+| `fs_grep` | `pattern` | Search file contents, returning `path:line: text`. | — |
+| `fs_read` | `path` | Return a text file's contents, plus its siman. | — |
+| `fs_edit` | `path`, `siman`, `expect`, `replacement` | Replace an exact piece of a file. See [masoret.md](masoret.md). | on `/accept` |
+| `fs_write` | `path`, `content` | Write a text file, creating parent directories. | on `/accept` |
+| `shell_run` | `command` | Run a command. Off unless enabled — see [shell.md](shell.md). | on approval |
+
+Reads are never gated. `shell_run` always is — see [shomer.md](shomer.md).
+
+`fs_edit` and `fs_write` land in a [working copy](demut.md) you review with `/diff` and apply
+with `/accept`, which is why they are not gated per call; the accept step is the approval. With
+`workspace.staged: false` they write straight through and are wrapped in a `WardedTool` instead,
+so each one is put to you individually. Either way every write that reaches disk is journalled,
+so `/undo` can take it back.
 
 A path looks like `/work/src/Foo.cs`: the first segment is a **mount** name, the rest is the
 path inside it, always `/`-separated. The agent discovers mounts with `fs_list` on `/` — it is
@@ -119,6 +131,12 @@ The agent picks these paths, so each is untrusted, the same posture as `http_fet
   and replaced with a virtual-only message.
 - **Read/write caps** — one call is bounded by `VfsOptions` (1 MiB read, 1 MiB write, 1000
   listing entries by default), so a call can't pull an unbounded file into the transcript.
+- **Nothing changes the project unreviewed** — writes and edits land in a working copy the
+  operator reads as a diff and accepts, and `shell_run` is put to them with a preview before it
+  runs. An unanswered prompt declines. See [demut.md](demut.md) and [shomer.md](shomer.md).
+- **Edits are anchored** — `fs_edit` refuses unless the agent quotes back the revision mark
+  from its own read, so an edit written against a stale copy fails instead of clobbering newer
+  work. See [masoret.md](masoret.md).
 
 ## Adding a tool
 

@@ -64,6 +64,11 @@ internal static class ShellInfoCommands
         console.Notice("  /models [search] list the models your provider offers");
         console.Notice("  /list            list saved conversations");
         console.Notice("  /resume <id>     reopen a saved conversation (a unique prefix works)");
+        console.Notice("  /diff [path]     review what the agent changed in the working copy");
+        console.Notice("  /accept [path]   apply the working copy to the real project");
+        console.Notice("  /reject [path]   discard the working copy without touching the project");
+        console.Notice("  /changes         what the agent has changed on disk this session");
+        console.Notice("  /undo [number]   take back the last change, or a numbered one");
         console.Notice("  /usage           token usage so far this session");
         console.Notice("  /reset           clear the transcript and start a new conversation");
         console.Notice("  /help            this list");
