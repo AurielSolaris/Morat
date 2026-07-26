@@ -34,6 +34,12 @@ internal sealed class FakeVirtualFileSystem : IVirtualFileSystem
         return Task.CompletedTask;
     }
 
+    public Task DeleteAsync(string virtualPath, CancellationToken cancellationToken = default)
+    {
+        _files.Remove(virtualPath);
+        return Task.CompletedTask;
+    }
+
     public Task<IReadOnlyList<VfsEntry>> ListAsync(string virtualPath, CancellationToken cancellationToken = default) =>
         Task.FromResult(Listing);
 

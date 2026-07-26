@@ -50,4 +50,8 @@ public sealed record CherubConfig
     public ReasoningConfig Reasoning { get; init; } = new();
 
     public HttpToolConfig Http { get; init; } = new();
+
+    public ShomerToolConfig Shomer { get; init; } = new();
+
+    public WorkspaceConfig Workspace { get; init; } = new();
 }

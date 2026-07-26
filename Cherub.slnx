@@ -9,6 +9,7 @@
     <Project Path="src/Cherub.Tui/Cherub.Tui.csproj" />
     <Project Path="src/Cherub.Vfs/Cherub.Vfs.csproj" />
     <Project Path="src/Cherub.Sessions/Cherub.Sessions.csproj" />
+    <Project Path="src/Cherub.Shomer/Cherub.Shomer.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/Cherub.Anthropic.Tests/Cherub.Anthropic.Tests.csproj" />
@@ -20,5 +21,6 @@
     <Project Path="tests/Cherub.Tui.Tests/Cherub.Tui.Tests.csproj" />
     <Project Path="tests/Cherub.Vfs.Tests/Cherub.Vfs.Tests.csproj" />
     <Project Path="tests/Cherub.Sessions.Tests/Cherub.Sessions.Tests.csproj" />
+    <Project Path="tests/Cherub.Shomer.Tests/Cherub.Shomer.Tests.csproj" />
   </Folder>
 </Solution>

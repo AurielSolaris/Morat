@@ -41,6 +41,15 @@ public static class EnvConfigBuilder
             "CHERUB_HTTP_ALLOWED_HOSTS",
             config.Http.AllowedHosts.Count == 0 ? null : string.Join(',', config.Http.AllowedHosts));
 
+        Set(values, "CHERUB_STAGED", Flag(config.Workspace.Staged));
+        Set(values, "CHERUB_CONSENT_TIMEOUT_SECONDS", config.Shomer.ConsentTimeoutSeconds?.ToString());
+        Set(values, "CHERUB_SHELL", Flag(config.Shomer.Shell));
+        Set(values, "CHERUB_SHELL_TIMEOUT_SECONDS", config.Shomer.ShellTimeoutSeconds?.ToString());
+        Set(
+            values,
+            "CHERUB_ALWAYS_ALLOW",
+            config.Shomer.AlwaysAllow.Count == 0 ? null : string.Join(',', config.Shomer.AlwaysAllow));
+
         return new EnvConfig(values, Hash(sourceText));
     }
 

@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Cherub.Core\Cherub.Core.csproj" />
+    <ProjectReference Include="..\Cherub.Shomer\Cherub.Shomer.csproj" />
     <ProjectReference Include="..\Cherub.Vfs\Cherub.Vfs.csproj" />
   </ItemGroup>
 
@@ -10,5 +11,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="Cherub.Tools.Tests" />
+  </ItemGroup>
 
 </Project>

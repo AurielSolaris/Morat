@@ -27,6 +27,40 @@ public class HostVirtualFileSystemTests
     }
 
     [Fact]
+    public async Task Deletes_a_file_through_its_virtual_path()
+    {
+        using var dir = new TempDirectory();
+        dir.Write("gone.txt", "x");
+        var fs = Under(dir);
+
+        await fs.DeleteAsync("/work/gone.txt");
+
+        Assert.False(File.Exists(Path.Combine(dir.Path, "gone.txt")));
+    }
+
+    [Fact]
+    public async Task Deleting_something_already_gone_is_not_an_error()
+    {
+        using var dir = new TempDirectory();
+        var fs = Under(dir);
+
+        await fs.DeleteAsync("/work/never-existed.txt");
+    }
+
+    [Fact]
+    public async Task Refuses_to_delete_a_directory()
+    {
+        using var dir = new TempDirectory();
+        Directory.CreateDirectory(Path.Combine(dir.Path, "src"));
+        var fs = Under(dir);
+
+        var ex = await Assert.ThrowsAsync<VfsException>(() => fs.DeleteAsync("/work/src"));
+
+        Assert.Contains("only files", ex.Message);
+        Assert.True(Directory.Exists(Path.Combine(dir.Path, "src")));
+    }
+
+    [Fact]
     public async Task Lists_a_directory_in_virtual_terms_only()
     {
         using var dir = new TempDirectory();

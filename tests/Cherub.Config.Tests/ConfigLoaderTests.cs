@@ -33,6 +33,51 @@ public class ConfigLoaderTests
     }
 
     [Fact]
+    public void Reads_the_workspace_section()
+    {
+        var config = ConfigLoader.Load("""{ "workspace": { "staged": false } }""");
+
+        Assert.False(config.Workspace.Staged);
+    }
+
+    [Fact]
+    public void An_absent_workspace_section_decides_nothing()
+    {
+        // Null, not false: the default lives in RuntimeConfiguration, not in the parser.
+        Assert.Null(ConfigLoader.Load("{}").Workspace.Staged);
+    }
+
+    [Fact]
+    public void Reads_the_shomer_section()
+    {
+        var config = ConfigLoader.Load("""
+            {
+              "shomer": {
+                "consentTimeoutSeconds": 45,
+                "alwaysAllow": ["fs_write", "shell_run:git"],
+                "shell": true,
+                "shellTimeoutSeconds": 120
+              }
+            }
+            """);
+
+        Assert.Equal(45, config.Shomer.ConsentTimeoutSeconds);
+        Assert.Equal(["fs_write", "shell_run:git"], config.Shomer.AlwaysAllow);
+        Assert.True(config.Shomer.Shell);
+        Assert.Equal(120, config.Shomer.ShellTimeoutSeconds);
+    }
+
+    [Fact]
+    public void An_absent_shomer_section_grants_nothing_and_enables_nothing()
+    {
+        var config = ConfigLoader.Load("{}");
+
+        Assert.Empty(config.Shomer.AlwaysAllow);
+        Assert.Null(config.Shomer.Shell);
+        Assert.Null(config.Shomer.ConsentTimeoutSeconds);
+    }
+
+    [Fact]
     public void Reads_the_http_section()
     {
         var config = ConfigLoader.Load("""

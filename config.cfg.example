@@ -59,4 +59,28 @@
     // Empty means any public host. Populate to restrict the agent to a known set.
     "allowedHosts": [],
   },
+
+  // The agent's changes land in a working copy of the project. Review them with /diff, apply
+  // them with /accept, drop them with /reject — nothing reaches your files until you say so.
+  // Set false to have the agent write straight through, asking before each change instead.
+  "workspace": {
+    "staged": true,
+  },
+
+  // The watchman. Nothing that changes a file or runs a command happens without your say-so.
+  "shomer": {
+    // Seconds a consent prompt waits before declining for you. Silence is a refusal, so
+    // walking away from a running agent is safe.
+    "consentTimeoutSeconds": 30,
+
+    // Questions you never want asked again. Keys are tool names ("fs_write", "fs_edit") or,
+    // for commands, the program ("shell_run:git") — so trusting git is not trusting rm.
+    // These live here rather than in env.cfg so `repair-env` cannot silently revoke them.
+    "alwaysAllow": [],
+
+    // Whether the agent is offered shell_run at all. Off by default: the watchman makes
+    // running commands safe to use, but whether it may run them here is your decision.
+    "shell": false,
+    "shellTimeoutSeconds": 60,
+  },
 }

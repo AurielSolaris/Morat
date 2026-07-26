@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Cherub.Core\Cherub.Core.csproj" />
+    <ProjectReference Include="..\Cherub.Shomer\Cherub.Shomer.csproj" />
   </ItemGroup>
 
   <ItemGroup>

@@ -71,6 +71,20 @@ var files = new HostVirtualFileSystem(new VfsMountTable(
 tree, a remote store) drops in without touching them. More mounts can be added to the table; the
 agent finds them with `fs_list` on `/`.
 
+## Decorators
+
+That seam is also what lets behaviour be layered without any tool knowing. `Kelim` stacks two:
+
+```
+DemutFileSystem     the working copy — writes stop here until /accept   (demut.md)
+ZikaronFileSystem   journals what actually lands, for /undo             (shomer.md)
+HostVirtualFileSystem                                                   the real project
+```
+
+Both are `IVirtualFileSystem` in and `IVirtualFileSystem` out, so `fs_read`, `fs_grep` and
+everything else address one coherent tree and stay unaware of either. A tool added later gets
+both behaviours for free — which is the point of putting them here rather than in the tools.
+
 ## Agent instructions
 
 The model is told how to use the VFS through `VirtualFilesystemPrompt` (in `Cherub.Core.Prompts`),

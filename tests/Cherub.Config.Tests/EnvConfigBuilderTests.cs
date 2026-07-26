@@ -77,12 +77,54 @@ public class EnvConfigBuilderTests
     }
 
     [Fact]
+    public void Carries_the_workspace_section_across()
+    {
+        var config = new CherubConfig { Workspace = new WorkspaceConfig { Staged = false } };
+
+        Assert.Equal("false", EnvConfigBuilder.Build(config, "source").Values["CHERUB_STAGED"]);
+    }
+
+    [Fact]
+    public void Carries_the_shomer_section_across()
+    {
+        var config = new CherubConfig
+        {
+            Shomer = new ShomerToolConfig
+            {
+                ConsentTimeoutSeconds = 45,
+                AlwaysAllow = ["fs_write", "shell_run:git"],
+                Shell = true,
+                ShellTimeoutSeconds = 120,
+            },
+        };
+
+        var env = EnvConfigBuilder.Build(config, "source").Values;
+
+        Assert.Equal("45", env["CHERUB_CONSENT_TIMEOUT_SECONDS"]);
+        Assert.Equal("fs_write,shell_run:git", env["CHERUB_ALWAYS_ALLOW"]);
+        Assert.Equal("true", env["CHERUB_SHELL"]);
+        Assert.Equal("120", env["CHERUB_SHELL_TIMEOUT_SECONDS"]);
+    }
+
+    [Fact]
+    public void Grants_survive_a_regenerated_env_because_they_live_in_config()
+    {
+        // Nothing may exist only in env.cfg: a repair would silently revoke the operator's
+        // standing permissions, and they would never know they were being asked again.
+        var config = new CherubConfig { Shomer = new ShomerToolConfig { AlwaysAllow = ["fs_edit"] } };
+
+        Assert.Equal("fs_edit", EnvConfigBuilder.Build(config, "source").Values["CHERUB_ALWAYS_ALLOW"]);
+    }
+
+    [Fact]
     public void Absent_settings_produce_no_key_at_all()
     {
         var env = EnvConfigBuilder.Build(new CherubConfig { Provider = "openai" }, "source").Values;
 
         Assert.False(env.ContainsKey("CHERUB_MODEL"));
         Assert.False(env.ContainsKey("CHERUB_HTTP_ALLOWED_HOSTS"));
+        Assert.False(env.ContainsKey("CHERUB_ALWAYS_ALLOW"));
+        Assert.False(env.ContainsKey("CHERUB_SHELL"));
     }
 
     [Fact]

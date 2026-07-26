@@ -24,6 +24,11 @@ mid-session.
 | `/usage` | Token usage so far this session (input/output/total, plus cost when the provider reports it, e.g. OpenRouter). |
 | `/list` | List saved conversations (newest first) — id, last activity, message count, first-prompt title. See [sessions.md](sessions.md). |
 | `/resume <id>` | Reopen a saved conversation and keep talking. A unique prefix of the id works. |
+| `/diff [path]` | Review what the agent changed in the working copy, as a unified diff. See [demut.md](demut.md). |
+| `/accept [path]` | Apply the working copy to the real project — all of it, or one file. Reports anything that changed underneath. |
+| `/reject [path]` | Discard the working copy. The project is never touched. |
+| `/changes` | List what the agent has changed on disk this session — number, time, description. |
+| `/undo [number]` | Take back the last change, or a numbered one. An undo is itself a change, so it can be undone. See [shomer.md](shomer.md). |
 | `/reset` | Clear the transcript and start a new conversation (the old one stays saved). |
 | `/help` | List the commands. |
 | `/exit` | Quit (as does end-of-input). |
@@ -60,6 +65,11 @@ variable, which takes precedence. Defaults come from `AgentOptions` and `HttpFet
 | `http.timeoutSeconds` | `CHERUB_HTTP_TIMEOUT_SECONDS` | 30 | Request timeout for `http_fetch`. |
 | `http.allowPrivateNetwork` | `CHERUB_HTTP_ALLOW_PRIVATE_NETWORK` | false | Allow the agent to reach loopback/RFC1918/metadata addresses. |
 | `http.allowedHosts` | `CHERUB_HTTP_ALLOWED_HOSTS` | (any) | Comma-separated host allow-list for `http_fetch`. |
+| `workspace.staged` | `CHERUB_STAGED` | true | Agent writes into a working copy you review, rather than straight to the project. |
+| `shomer.consentTimeoutSeconds` | `CHERUB_CONSENT_TIMEOUT_SECONDS` | 30 | How long a consent prompt waits before declining for you. |
+| `shomer.alwaysAllow` | `CHERUB_ALWAYS_ALLOW` | (none) | Grant keys never to ask about: `fs_write`, `fs_edit`, `shell_run:git`. |
+| `shomer.shell` | `CHERUB_SHELL` | false | Offer `shell_run` to the model at all. |
+| `shomer.shellTimeoutSeconds` | `CHERUB_SHELL_TIMEOUT_SECONDS` | 60 | Kill a command that runs longer than this. |
 | — | `CHERUB_DEBUG` | false | Dump the exact OpenAI-protocol request/response to stderr for troubleshooting. Env-only. |
 
 There is also a direct key resolution the table doesn't show: `CHERUB_API_KEY` is read as the

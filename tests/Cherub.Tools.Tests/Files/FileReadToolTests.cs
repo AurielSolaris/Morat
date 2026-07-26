@@ -1,5 +1,6 @@
 using Cherub.Core.Conversation;
 using Cherub.Tools.Files;
+using Cherub.Tools.Masoret;
 using Cherub.Vfs;
 
 namespace Cherub.Tools.Tests.Files;
@@ -19,7 +20,7 @@ public class FileReadToolTests
     }
 
     [Fact]
-    public async Task Returns_the_file_contents()
+    public async Task Returns_the_file_contents_first()
     {
         var files = new FakeVirtualFileSystem();
         files.Seed("/work/notes.txt", "hello");
@@ -28,7 +29,41 @@ public class FileReadToolTests
         var outcome = await tool.InvokeAsync(Call("""{ "path": "/work/notes.txt" }"""));
 
         Assert.False(outcome.IsError);
-        Assert.Equal("hello", outcome.Content);
+        Assert.StartsWith("hello", outcome.Content);
+    }
+
+    [Fact]
+    public async Task Reports_the_siman_of_the_content_alone()
+    {
+        var files = new FakeVirtualFileSystem();
+        files.Seed("/work/notes.txt", "hello");
+
+        var outcome = await new FileReadTool(files).InvokeAsync(Call("""{ "path": "/work/notes.txt" }"""));
+
+        // The mark must cover the file and not the footer, or nothing could ever quote it back.
+        Assert.Contains($"siman {Siman.Of("hello")}", outcome.Content);
+    }
+
+    [Fact]
+    public async Task Names_the_path_in_the_footer()
+    {
+        var files = new FakeVirtualFileSystem();
+        files.Seed("/work/notes.txt", "hello");
+
+        var outcome = await new FileReadTool(files).InvokeAsync(Call("""{ "path": "/work/notes.txt" }"""));
+
+        Assert.Contains("/work/notes.txt", outcome.Content.Split('\n')[^1]);
+    }
+
+    [Fact]
+    public async Task Marks_an_empty_file_too()
+    {
+        var files = new FakeVirtualFileSystem();
+        files.Seed("/work/empty.txt", string.Empty);
+
+        var outcome = await new FileReadTool(files).InvokeAsync(Call("""{ "path": "/work/empty.txt" }"""));
+
+        Assert.Contains($"siman {Siman.Of(string.Empty)}", outcome.Content);
     }
 
     [Fact]

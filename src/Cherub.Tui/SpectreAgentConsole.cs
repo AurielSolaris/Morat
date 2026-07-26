@@ -45,6 +45,64 @@ public sealed class SpectreAgentConsole : IAgentConsole
         return Console.ReadLine();
     }
 
+    public int? Choose(string title, string body, IReadOnlyList<string> choices, TimeSpan timeout)
+    {
+        // No one to ask means no consent. Returning null rather than blocking is what stops a
+        // piped or CI run from hanging forever on a question that will never be answered.
+        if (!IsInteractive || choices.Count == 0)
+        {
+            return null;
+        }
+
+        _console.WriteLine();
+        _console.Write(new Panel(Escape(body))
+        {
+            Header = new PanelHeader($" [bold yellow]{Escape(title)}[/] "),
+            Border = BoxBorder.Heavy,
+            BorderStyle = new Style(Color.Yellow),
+            Padding = new Padding(1, 0, 1, 0),
+            Expand = true,
+        });
+
+        var keys = string.Join("  ", choices.Select((c, i) => $"[bold]{i + 1}[/] {Escape(c)}"));
+        _console.MarkupLine($"{keys}   [dim](no answer in {timeout.TotalSeconds:0}s declines)[/]");
+
+        var chosen = ReadChoice(choices.Count, timeout);
+        _console.WriteLine();
+        return chosen;
+    }
+
+    // Console.ReadKey cannot be cancelled, so the wait is a poll. 40ms is imperceptible to a
+    // human and this only ever runs while the agent is already stopped waiting for an answer,
+    // so the idle cost is irrelevant next to the round trip that produced the question.
+    private static int? ReadChoice(int count, TimeSpan timeout)
+    {
+        var deadline = DateTime.UtcNow + timeout;
+
+        while (DateTime.UtcNow < deadline)
+        {
+            if (!Console.KeyAvailable)
+            {
+                Thread.Sleep(40);
+                continue;
+            }
+
+            var key = Console.ReadKey(intercept: true);
+            if (key.Key == ConsoleKey.Escape)
+            {
+                return null;
+            }
+
+            var picked = key.KeyChar - '1';
+            if (picked >= 0 && picked < count)
+            {
+                return picked;
+            }
+        }
+
+        return null;
+    }
+
     public async Task<T> WhileWorkingAsync<T>(string label, Func<Task<T>> work)
     {
         // A non-interactive terminal (piped input, CI) has no spinner to animate, and
@@ -90,6 +148,27 @@ public sealed class SpectreAgentConsole : IAgentConsole
         }
 
         _console.Write(table);
+    }
+
+    public void Diff(string unifiedDiff)
+    {
+        _console.WriteLine();
+
+        foreach (var line in unifiedDiff.ReplaceLineEndings("\n").Split('\n'))
+        {
+            var colour = line.Length == 0 ? "dim" : line[0] switch
+            {
+                '+' => "green",
+                '-' => "red",
+                '@' => "cyan",
+                ' ' => "dim",
+                _ => "bold",   // the per-file heading
+            };
+
+            _console.MarkupLine($"[{colour}]{Escape(line)}[/]");
+        }
+
+        _console.WriteLine();
     }
 
     public void Notice(string message) => _console.MarkupLine($"[dim]{Escape(message)}[/]");

@@ -1,8 +1,6 @@
 using Cherub.Cli;
 using Cherub.Config;
 using Cherub.Core.Agents;
-using Cherub.Core.Tools;
-using Cherub.Tools.Files;
 using Cherub.Tools.Http;
 using Cherub.Tui;
 using Cherub.Vfs;
@@ -49,13 +47,15 @@ try
 
     // The agent works the current directory through a virtual mount, so it only ever sees
     // '/work/...' — the real host path stays on this side of the VFS.
-    var files = new HostVirtualFileSystem(new VfsMountTable(
-        VfsMount.ForCurrentOs("work", Directory.GetCurrentDirectory())));
-    var tools = new ToolRegistry(
-        new HttpFetchTool(fetcher),
-        new FileReadTool(files),
-        new FileWriteTool(files),
-        new FileListTool(files));
+    var mounts = new VfsMountTable(VfsMount.ForCurrentOs("work", Directory.GetCurrentDirectory()));
+
+    var (tools, journal, draft) = Kelim.Assemble(
+        settings,
+        fetcher,
+        new ConsoleShomer(console, RuntimeConfiguration.ConsentTimeout(settings)),
+        RuntimeConfiguration.Policy(settings),
+        mounts);
+
     var agent = new Agent(
         ProviderCatalog.Create(provider, settings),
         tools,
@@ -66,7 +66,9 @@ try
         console,
         provider,
         new ConfigModelStore(paths),
-        new FileConversationStore(paths)).RunAsync();
+        new FileConversationStore(paths),
+        new ZikaronChangeLedger(journal),
+        draft is null ? null : new DemutWorkspaceDraft(draft)).RunAsync();
     return 0;
 }
 catch (Exception ex)

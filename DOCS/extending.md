@@ -27,7 +27,7 @@ public sealed class ClockTool : ITool
 }
 ```
 
-2. **Register it** where the registry is built, in `Program.cs`:
+2. **Register it** in `Kelim.Assemble`, the one place that decides what the agent carries:
 
 ```csharp
 var tools = new ToolRegistry(new HttpFetchTool(fetcher), new ClockTool());
@@ -39,6 +39,25 @@ var tools = new ToolRegistry(new HttpFetchTool(fetcher), new ClockTool());
 Guidance: write the description to say *when* to call the tool; return `ToolOutcome.Error` for
 recoverable failures so the model can adapt; treat every argument as untrusted (see
 `http_fetch`'s `UrlGuard` for the pattern).
+
+### If the tool changes anything
+
+A tool that writes, deletes, or executes must also **implement `IWarded`** and be registered
+inside a `WardedTool`, so the operator is asked first:
+
+```csharp
+public ShomerRequest? Describe(ToolInvocation invocation) =>
+    invocation.GetString("path") is { Length: > 0 } path
+        ? new ShomerRequest(ToolName, ToolRisk.Mutating, path, MasoretPreview.OfWrite(content))
+        : null;   // unusable arguments: let the tool's own error message answer instead
+
+// in Kelim.Assemble
+tools.Add(new WardedTool(new ClockTool(), shomer, policy));
+```
+
+`WardedTool` refuses at composition to wrap a tool that cannot describe itself, so this is not
+something you can forget silently. Choose the `GrantKey` deliberately: it decides how wide an
+"allow always" becomes. See [shomer.md](shomer.md).
 
 ## Add a provider
 
